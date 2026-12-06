@@ -42,7 +42,8 @@ def test_product_is_displayed_in_cart(page: Page):
     add_backpack(page)
     page.get_by_test_id("shopping-cart-link").click()
     expect(page).to_have_url(BASE_URL + "/cart.html")
-    expect(page.get_by_test_id("inventory-item-name")).to_have_text("Sauce Labs Backpack")
+    cart = page.get_by_test_id("cart-list")
+    expect(cart.get_by_test_id("inventory-item-name")).to_have_text("Sauce Labs Backpack")
 
 
 def test_login_with_invalid_password(page: Page):
@@ -51,3 +52,4 @@ def test_login_with_invalid_password(page: Page):
     expect(error).to_be_visible()
     expect(error).to_contain_text("Username and password do not match")
     expect(page).to_have_url(BASE_URL + "/")
+
